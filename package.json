@@ -1,0 +1,40 @@
+{
+  "name": "img-trojan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Image-URL beacon: serves HTML at a .jpg URL and logs device telemetry to Cloudflare KV",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "dev:remote": "wrangler dev --remote --port 8787",
+    "deploy": "npm run test && wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run --outdir dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "types": "wrangler types",
+    "tail": "wrangler tail",
+    "kv:create:logs": "wrangler kv namespace create LOGS",
+    "kv:create:images": "wrangler kv namespace create IMAGES",
+    "secret:dash": "wrangler secret put DASH_TOKEN",
+    "slot": "bash tools/new_slot.sh",
+    "upload": "bash tools/upload.sh",
+    "export": "bash tools/export_logs.sh",
+    "clean": "rm -rf dist .wrangler/state node_modules/.cache"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.6.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "vitest": "~2.1.8",
+    "wrangler": "^3.99.0"
+  }
+}
