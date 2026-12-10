@@ -1,0 +1,11 @@
+name = "img-trojan"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "LOGS"
+id = "PASTE_LOGS_ID"
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "PASTE_IMAGES_ID"
