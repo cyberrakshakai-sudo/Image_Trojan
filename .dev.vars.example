@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Local development only. Copy to .dev.vars:  cp .dev.vars.example .dev.vars
+# Wrangler loads .dev.vars automatically on `npm run dev`.
+# .dev.vars is gitignored. Real values ship via `npx wrangler secret put`.
+# Format: KEY=value, one per line, no quotes, no `export`, no spaces around `=`.
+# ---------------------------------------------------------------------------
+
+# Required. Gate on /dash and /api/logs.
+# Local: anything. Production: 32+ random bytes, e.g.
+#   openssl rand -hex 32
+DASH_TOKEN=devtoken
+
+# ---------------------------------------------------------------------------
+# Optional — only needed if you wired these into src/lib/ or src/routes/
+# ---------------------------------------------------------------------------
+
+# Max accepted beacon body in bytes. Photos are ~20 KB, so 70000 is slack.
+MAX_BODY_BYTES=70000
+
+# Serve the JS-free pixel page to preview bots instead of the full page.
+# "1" = cloak, "0" = serve the full page to everything.
+CLOAK_BOTS=1
+
+# Hard cap on rows returned by /api/logs.
+LOG_LIMIT=300
+
+# Dashboard timestamp display, IANA name.
+DISPLAY_TZ=UTC
+
+# Cloudflare account id — only if you deploy from .dev.vars instead of CI secrets.
+# CF_ACCOUNT_ID=
